@@ -29,6 +29,9 @@ namespace Korori.Title
         [SerializeField] OptionPanelView _optionPanelView;
         [SerializeField] ExitPanelView _exitPanelView;
 
+        [Tooltip("パネル開閉時に無効化されるボタン")]
+        [SerializeField] private ButtonInteractability[] _dimmableButtons;
+
         /// <summary>
         /// ボタンのイベントリスナーを登録、パネルのイベントを購読
         /// </summary>
@@ -83,28 +86,11 @@ namespace Korori.Title
         private void SetMainMenuButtonsInteractable(bool isInteractable)
         {
             _startButton.interactable = isInteractable;
-            _optionButton.interactable = isInteractable;
-            _exitButton.interactable = isInteractable;
-            SetDimmed(!isInteractable);
-        }
 
-        /// <summary>
-        /// パネルを開いたときにオプション，終了ボタンを暗くする処理
-        /// </summary>
-        /// <param name="isDimmed">薄暗くするか</param>
-        private void SetDimmed(bool isDimmed)
-        {
-            if (isDimmed)
+            foreach (var button in _dimmableButtons)
             {
-                _exitButton.image.color = new Color32(150, 150, 150, 255);
-                _optionButton.image.color = new Color32(150, 150, 150, 255);
+                button.SetIntaractable(isInteractable);
             }
-            else
-            {
-                _exitButton.image.color = new Color32(255, 255, 255, 255);
-                _optionButton.image.color = new Color32(255, 255, 255, 255);
-            }
-
         }
 
         /// <summary>

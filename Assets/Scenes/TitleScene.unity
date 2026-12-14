@@ -752,6 +752,7 @@ GameObject:
   - component: {fileID: 283766144}
   - component: {fileID: 283766147}
   - component: {fileID: 283766148}
+  - component: {fileID: 283766149}
   m_Layer: 5
   m_Name: OptionButton
   m_TagString: Untagged
@@ -885,6 +886,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fac93d9fdde0f174c9ef4adcc082a07e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &283766149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283766142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ac083152f8865488079d2bb24352fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enableColor: {r: 1, g: 1, b: 1, a: 1}
+  _disableColor: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
 --- !u!1 &351811663
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1178,7 @@ GameObject:
   - component: {fileID: 574776692}
   - component: {fileID: 574776691}
   - component: {fileID: 574776695}
+  - component: {fileID: 574776696}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -1295,7 +1311,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b226ca7a73ea0c449218974c6f9e81d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _buttonPressedSE: {fileID: 0}
+  _buttonPressedSE: {fileID: 8300000, guid: 97f888d444957844490bc8f8c4fb25a6, type: 3}
+--- !u!114 &574776696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574776689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ac083152f8865488079d2bb24352fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enableColor: {r: 1, g: 1, b: 1, a: 1}
+  _disableColor: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
 --- !u!1 &612696212
 GameObject:
   m_ObjectHideFlags: 0
@@ -2248,6 +2278,9 @@ MonoBehaviour:
   _exitButton: {fileID: 574776692}
   _optionPanelView: {fileID: 2108621123}
   _exitPanelView: {fileID: 351811669}
+  _dimmableButtons:
+  - {fileID: 283766149}
+  - {fileID: 574776696}
 --- !u!1 &1487481530
 GameObject:
   m_ObjectHideFlags: 0

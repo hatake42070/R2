@@ -1,13 +1,13 @@
-using UnityEngine;
-using VContainer;
+Ôªøusing UnityEngine;
 using UnityEngine.UI;
+using VContainer;
 
+[RequireComponent(typeof(Button))]
 public class ButtonPressedSound : MonoBehaviour
 {
     private AudioManager _audioManager;
-    private ButtonEvent _buttonEvent;
     private Button _button;
-    [Tooltip("É{É^ÉìÇ™âüÇ≥ÇÍÇΩÇ∆Ç´ÇÃâπ")]
+    [Tooltip("„Éú„Çø„É≥Êäº‰∏ãÊôÇ„ÅÆSE")]
     [SerializeField] private AudioClip _buttonPressedSE;
 
     [Inject]
@@ -18,29 +18,17 @@ public class ButtonPressedSound : MonoBehaviour
 
     private void Awake()
     {
-        if(GetComponent<ButtonEvent>())
-        {
-            _buttonEvent = GetComponent<ButtonEvent>();
-        }
-        //_button = GetComponent<Button>();
+        _button = GetComponent<Button>();
     }
 
     private void Start()
     {
-        if(_buttonEvent)
-        {
-            _button = _buttonEvent.Button;
-        }
-        else
-        {
-            _button = GetComponent<Button>();
-        }
-        if (_button) _button.onClick.AddListener(PlayButtonPressedSE);
+        _button.onClick.AddListener(PlayButtonPressedSE);
     }
 
     private void PlayButtonPressedSE()
     {
-        if(!_buttonPressedSE)
+        if (!_buttonPressedSE)
         {
             _audioManager.PlaySE("button_2");
         }
