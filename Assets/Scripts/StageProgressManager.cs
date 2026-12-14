@@ -1,16 +1,16 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 /// <summary>
-/// ƒXƒe[ƒW‚Ìi’»iƒNƒŠƒAó‹µj‚ğŠÇ—‚·‚é
+/// ã‚¹ãƒ†ãƒ¼ã‚¸ã®é€²æ—ï¼ˆã‚¯ãƒªã‚¢çŠ¶æ³ï¼‰ã‚’ç®¡ç†ã™ã‚‹
 /// </summary>
 public class StageProgressManager
 {
-    private int _nextStageIndex = 0;
+    //private int _nextStageIndex = 0;
 
     private readonly SaveManager _saveManager;
     private StageSaveData StageData => _saveManager.Data.Stage;
 
-    // ƒeƒXƒg‚Ì‚İƒXƒe[ƒW‚ğ1,2,4,6‚Ì‡‚ÉŠJ•ú‚·‚é
+    // ãƒ†ã‚¹ãƒˆæ™‚ã®ã¿ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’1,2,4,6ã®é †ã«é–‹æ”¾ã™ã‚‹
     private int GetTestStageIndex(int stageIndex) => stageIndex switch
     {
         0 => 1,
@@ -23,7 +23,7 @@ public class StageProgressManager
 
     public StageProgressManager(SaveManager saveManager)
     {
-        this._saveManager = saveManager;
+        _saveManager = saveManager;
     }
 
     public void RecordClear(int stageIndex, int score)
@@ -48,15 +48,15 @@ public class StageProgressManager
         return StageData.IsStageUnlocked[stageIndex];
     }
 
-    public void SetNextStageIndex(int stageIndex)
-    {
-        _nextStageIndex = stageIndex;
-    }
+    //public void SetNextStageIndex(int stageIndex)
+    //{
+    //    _nextStageIndex = stageIndex;
+    //}
 
-    public int GetThisStageIndex()
-    {
-        return _nextStageIndex;
-    }
+    //public int GetThisStageIndex()
+    //{
+    //    return _nextStageIndex;
+    //}
 
     public int GetNextStageIndex(int stageIndex)
     {

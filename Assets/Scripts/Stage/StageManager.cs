@@ -1,6 +1,4 @@
-using System;
-using System.Collections;
-using System.Threading.Tasks;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
@@ -8,7 +6,7 @@ using VContainer.Unity;
 
 public class StageManager : MonoBehaviour
 {
-    private int myStageIndex;
+    private int _currentStageIndex;
     private StageProgressManager stageProgressManager;
     private SequenceManager sequenceManager;
     private PauseManager pauseManager;
@@ -17,28 +15,28 @@ public class StageManager : MonoBehaviour
     [SerializeField] private GameObject[] stagePrefabs;
     private GameObject stagePrefab;
 
-    [Header("ƒQ[ƒ€‰æ–ÊUI")]
+    [Header("ã‚²ãƒ¼ãƒ ç”»é¢UI")]
     [SerializeField] private GameObject gameUIPanel;
     [SerializeField] private Button retryButton;
     [SerializeField] private Button startButton;
     [SerializeField] private Button menuButton;
 
-    [Header("ƒƒjƒ…[‰æ–ÊUI")]
+    [Header("ãƒ¡ãƒ‹ãƒ¥ãƒ¼ç”»é¢UI")]
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private Button continueButton;
     [SerializeField] private Button menuStageSelectButton;
     [SerializeField] private Button backToTitleButton;
 
-    [Header("ƒQ[ƒ€ƒNƒŠƒA‰æ–ÊUI")]
+    [Header("ã‚²ãƒ¼ãƒ ã‚¯ãƒªã‚¢ç”»é¢UI")]
     [SerializeField] private GameObject gameClearPanel;
     [SerializeField] private Button nextStageButton;
     [SerializeField] private Button clearSelectStageButton;
     [SerializeField] private Button cleardRetryButton;
-    [SerializeField] private Image[] notClearNeji; // ƒOƒŒ[‚Ì‚Ë‚¶‚ğƒZƒbƒg‚µ‚ÄƒNƒŠƒA”ñ•\¦‚É‚·‚é
+    [SerializeField] private Image[] notClearNeji; // ã‚°ãƒ¬ãƒ¼ã®ã­ã˜ã‚’ã‚»ãƒƒãƒˆã—ã¦ã‚¯ãƒªã‚¢æ™‚éè¡¨ç¤ºã«ã™ã‚‹
     [SerializeField] private Image[] clearComments;
     [SerializeField] private PerfectAnimation perfectAnimation;
 
-    [Header("ƒ`ƒ…[ƒgƒŠƒAƒ‹")]
+    [Header("ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«")]
     [SerializeField] private Button tutorialButton;
     [SerializeField] private GameObject fadePanel;
 
@@ -83,19 +81,19 @@ public class StageManager : MonoBehaviour
 
         cleardRetryButton.onClick.AddListener(Retry);
         nextStageButton.onClick.AddListener(GoToNextStage);
-        clearSelectStageButton.onClick.AddListener(() => sequenceManager.ChangeScene("StageSelectScene"));
+        clearSelectStageButton.onClick.AddListener(() => sequenceManager.GoToStageSelection());
 
         continueButton.onClick.AddListener(GameContinue);
         menuStageSelectButton.onClick.AddListener(() =>
         {
             pauseManager.GameResume();
-            sequenceManager.ChangeScene("StageSelectScene");
+            sequenceManager.GoToStageSelection();
         });
 
         backToTitleButton.onClick.AddListener(() =>
         {
             pauseManager.GameResume();
-            sequenceManager.ChangeScene("TitleScene");
+            sequenceManager.GoToTitle();
         });
 
         tutorialManager.OnTutorial += StartTutorial;
@@ -103,6 +101,7 @@ public class StageManager : MonoBehaviour
 
     private void Start()
     {
+        _currentStageIndex = sequenceManager.RequestedStageIndex;
         nejiUI.sprite = nejiImages[getNejiCount];
         PlayStageSequense();
     }
@@ -127,7 +126,7 @@ public class StageManager : MonoBehaviour
 
         foreach (var notice in notices)
         {
-            // ŒÄ‚Ôˆ—‚ğw“Ç
+            // å‘¼ã¶å‡¦ç†ã‚’è³¼èª­
             notice.StageFinished += StartGameSetCoroutine;
         }
         foreach (var neji in nejis)
@@ -148,7 +147,7 @@ public class StageManager : MonoBehaviour
         }
     }
 
-    // ƒQ[ƒ€‚ÌƒV[ƒPƒ“ƒX‚ğŠÇ—‚·‚é
+    // ã‚²ãƒ¼ãƒ ã®ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’ç®¡ç†ã™ã‚‹
     private void PlayStageSequense()
     {
         isStageFinished = false;
@@ -162,25 +161,25 @@ public class StageManager : MonoBehaviour
         menuPanel.SetActive(false);
         startButton.gameObject.SetActive(true);
 
-        myStageIndex = stageProgressManager.GetThisStageIndex();
+        //myStageIndex = stageProgressManager.GetThisStageIndex();
 
         pauseManager.AddPauseReason(PauseReason.StartPause);
 
-        // stage‚ğ¶¬‚·‚é
-        SetStage(myStageIndex);
+        // stageã‚’ç”Ÿæˆã™ã‚‹
+        SetStage(_currentStageIndex);
     }
 
-    // ƒŠƒgƒ‰ƒCi“¯‚¶ƒXƒe[ƒWƒV[ƒPƒ“ƒX‚ğÄŒÄ‚Ño‚µj
+    // ãƒªãƒˆãƒ©ã‚¤ï¼ˆåŒã˜ã‚¹ãƒ†ãƒ¼ã‚¸ã‚·ãƒ¼ã‚±ãƒ³ã‚¹ã‚’å†å‘¼ã³å‡ºã—ï¼‰
     private void Retry()
     {
         GameSetCancel();
 
-        // Œ³‚ÌƒvƒŒƒnƒu‚ğíœ‚·‚é
+        // å…ƒã®ãƒ—ãƒ¬ãƒãƒ–ã‚’å‰Šé™¤ã™ã‚‹
         Destroy(stagePrefab);
         PlayStageSequense();
     }
 
-    // ƒXƒ^[ƒgƒ{ƒ^ƒ“‚©‚çŒÄ‚Î‚ê‚é
+    // ã‚¹ã‚¿ãƒ¼ãƒˆãƒœã‚¿ãƒ³ã‹ã‚‰å‘¼ã°ã‚Œã‚‹
     private void GameStart()
     {
         fadePanel.SetActive(false);
@@ -198,7 +197,7 @@ public class StageManager : MonoBehaviour
 
     private void StartGameSetCoroutine(StageResult result, Vector2 direction)
     {
-        // “ñ“xŒÄ‚Î‚ê‚é‚Ì‚ğ–h‚®
+        // äºŒåº¦å‘¼ã°ã‚Œã‚‹ã®ã‚’é˜²ã
         if (isStageFinished) return;
 
         isStageFinished = true;
@@ -212,7 +211,7 @@ public class StageManager : MonoBehaviour
         {
             Debug.Log("Clear");
 
-            // ‚±‚ë‚èƒAƒjƒ[ƒVƒ‡ƒ“‘Ò‹@
+            // ã“ã‚ã‚Šã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å¾…æ©Ÿ
             if (player != null) player.GoalAnimation(girl.transform);
             yield return new WaitForSeconds(2.5f);
 
@@ -222,8 +221,8 @@ public class StageManager : MonoBehaviour
             fadePanel.SetActive(true);
             gameClearPanel.SetActive(true);
             SetClearRank(getNejiCount);
-            audioManager.PlaySE("result");
-            stageProgressManager.RecordClear(myStageIndex, getNejiCount);
+            //audioManager.PlaySE("result");
+            stageProgressManager.RecordClear(_currentStageIndex, getNejiCount);
             getNejiCount = 0;
             _coroutine = null;
         }
@@ -236,7 +235,7 @@ public class StageManager : MonoBehaviour
             yield return new WaitForSeconds(1.66f);
 
             doorsController.CloseDoors();
-            // ƒhƒA‚Ì•Â‚Ü‚éƒAƒjƒ[ƒVƒ‡ƒ“‚ğ‘Ò‚Âˆ—‚ğ‚±‚±‚É‘‚­
+            // ãƒ‰ã‚¢ã®é–‰ã¾ã‚‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å¾…ã¤å‡¦ç†ã‚’ã“ã“ã«æ›¸ã
             yield return new WaitForSeconds(1.0f);
 
             _coroutine = null;
@@ -253,13 +252,14 @@ public class StageManager : MonoBehaviour
 
     private void GoToNextStage()
     {
-        int nextStageIndex = stageProgressManager.GetNextStageIndex(myStageIndex);
+        int nextStageIndex = stageProgressManager.GetNextStageIndex(_currentStageIndex);
         if (stagePrefabs[nextStageIndex])
         {
-            stageProgressManager.SetNextStageIndex(nextStageIndex);
+            //stageProgressManager.SetNextStageIndex(nextStageIndex);
+            _currentStageIndex = nextStageIndex;
             Retry();
         }
-        Debug.Log("Ÿ‚ÌƒXƒe[ƒW‚Í‚ ‚è‚Ü‚¹‚ñ");
+        Debug.Log("æ¬¡ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã¯ã‚ã‚Šã¾ã›ã‚“");
     }
 
     private void OpenMenu()
@@ -284,14 +284,14 @@ public class StageManager : MonoBehaviour
         nejiUI.sprite = nejiImages[getNejiCount];
     }
 
-    // OnFirstContactƒ`ƒ…[ƒgƒŠƒAƒ‹‚ª”­¶‚ÉÀs
+    // OnFirstContactãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«ãŒç™ºç”Ÿæ™‚ã«å®Ÿè¡Œ
     private void StartTutorial()
     {
         fadePanel.SetActive(true);
         tutorialButton.gameObject.SetActive(true);
     }
 
-    // OnFirstContactƒ`ƒ…[ƒgƒŠƒAƒ‹‚ğ‰æ–Êƒ^ƒbƒv‚ÅI—¹‚ÉÀs
+    // OnFirstContactãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«ã‚’ç”»é¢ã‚¿ãƒƒãƒ—ã§çµ‚äº†æ™‚ã«å®Ÿè¡Œ
     private void RemoveTutorial()
     {
         tutorialButton.gameObject.SetActive(false);
@@ -301,7 +301,7 @@ public class StageManager : MonoBehaviour
 
     private void SetClearRank(int rank)
     {
-        // Å‰‚ÉƒŠƒZƒbƒg
+        // æœ€åˆã«ãƒªã‚»ãƒƒãƒˆ
         foreach (var neji in notClearNeji)
         {
             neji.enabled = true;
@@ -311,7 +311,7 @@ public class StageManager : MonoBehaviour
             clearComments[i].enabled = false;
         }
 
-        // Šl“¾‚µ‚½‚Ë‚¶‚¾‚¯•\¦
+        // ç²å¾—ã—ãŸã­ã˜ã ã‘è¡¨ç¤º
         for (int i = 0; i < rank; i++)
         {
             notClearNeji[i].enabled = false;

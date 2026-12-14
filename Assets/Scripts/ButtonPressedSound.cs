@@ -8,7 +8,7 @@ public class ButtonPressedSound : MonoBehaviour
     private AudioManager _audioManager;
     private Button _button;
     [Tooltip("ボタン押下時のSE")]
-    [SerializeField] private AudioClip _buttonPressedSE;
+    [SerializeField] private AudioClip _buttonPressedSe;
 
     [Inject]
     public void Construct(AudioManager audioManager)
@@ -28,13 +28,7 @@ public class ButtonPressedSound : MonoBehaviour
 
     private void PlayButtonPressedSE()
     {
-        if (!_buttonPressedSE)
-        {
-            _audioManager.PlaySE("button_2");
-        }
-        else
-        {
-            _audioManager.PlaySE(_buttonPressedSE.name);
-        }
+        if (!_buttonPressedSe) return;
+        _audioManager.PlaySE(_buttonPressedSe);
     }
 }

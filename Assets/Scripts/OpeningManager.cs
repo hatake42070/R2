@@ -1,5 +1,4 @@
-using UnityEngine;
-using UnityEngine.Serialization;
+ï»¿using UnityEngine;
 using VContainer;
 
 
@@ -32,10 +31,10 @@ public class OpeningManager : MonoBehaviour
         _animator.SetBool("start", true);
     }
 
-    // ƒI[ƒvƒjƒ“ƒOƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÅŒã‚ÉŒÄ‚Î‚ê‚éiƒAƒjƒ[ƒVƒ‡ƒ“ƒCƒxƒ“ƒgj
+    // ã‚ªãƒ¼ãƒ—ãƒ‹ãƒ³ã‚°ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®æœ€å¾Œã«å‘¼ã°ã‚Œã‚‹ï¼ˆã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆï¼‰
     private void GoNextScene()
     {
-        _sequenceManager.ChangeScene("StageScene");
+        _sequenceManager.CompleteOpening();
     }
 
     private void CloseDoors()

@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
@@ -13,7 +12,7 @@ public class StageSelectionUI : MonoBehaviour
     [SerializeField] private Button _goToTitleButton;
     [SerializeField] private StageButtonUI _stageButtonPrefab;
     [SerializeField] private Transform[] _rows;
-    [SerializeField] private Sprite[] _stageButtonImages; // 20���̃X�e�[�W�摜
+    [SerializeField] private Sprite[] _stageButtonImages; // 20枚のステージ画像
     [SerializeField] private Sprite[] _pressedStageButtonImages;
     [SerializeField] private Sprite[] _stageClearRankImages;
     [SerializeField] private Sprite _lockedStageImage;
@@ -37,7 +36,7 @@ public class StageSelectionUI : MonoBehaviour
     {
         if (_goToTitleButton != null)
         {
-            _goToTitleButton.onClick.AddListener(() => sequenceManager.ChangeScene("TitleScene"));
+            _goToTitleButton.onClick.AddListener(() => sequenceManager.GoToTitle());
         }
         if (_resetButton != null)
         {
@@ -54,11 +53,14 @@ public class StageSelectionUI : MonoBehaviour
         GenerateStageButtons();
     }
 
+    /// <summary>
+    /// セーブデータの取得と、ボタンの生成・描画を１メソッドで行っているので，ここを分割する
+    /// </summary>
     private void GenerateStageButtons()
     {
         for (int stageIndex = 0; stageIndex < _stageButtonImages.Length; stageIndex++)
         {
-            int rowIndex = stageIndex / 5;  // 1�s�̂T���{�^����z�u����
+            int rowIndex = stageIndex / 5;  // 1行の５つずつボタンを配置する
             StageButtonUI buttonUI = _resolver.Instantiate(_stageButtonPrefab, _rows[rowIndex]);
             _stageButtons.Add(buttonUI);
 
@@ -86,22 +88,25 @@ public class StageSelectionUI : MonoBehaviour
         _stageButtons.Clear();
     }
 
+    /// <summary>
+    /// 遷移を直接実行する処理からｍＰｒｅｓｅｎｔｅｒにステージ番号を知らせる処理に変える
+    /// </summary>
+    /// <param name="stageIndex"></param>
     private void StageButtonClicked(int stageIndex)
     {
-        Debug.Log(stageIndex);
-        stageProgressManager.SetNextStageIndex(stageIndex);
-
-        if(stageIndex == 0)
-        {
-            sequenceManager.ChangeScene("OpeningScene");
-        }
-        else
-        {
-            sequenceManager.ChangeScene("StageScene");
-        }
+        //stageProgressManager.SetNextStageIndex(stageIndex);
+        sequenceManager.StartStage(stageIndex);
+        //if (stageIndex == 0)
+        //{
+        //    sequenceManager.ChangeScene("OpeningScene");
+        //}
+        //else
+        //{
+        //    sequenceManager.ChangeScene("StageScene");
+        //}
     }
 
-    // --- �f�o�b�N�p ---
+    // --- デバック用 ---
 #if UNITY_EDITOR
     private void Update()
     {
@@ -111,12 +116,12 @@ public class StageSelectionUI : MonoBehaviour
         if (controlHeld && Input.GetKeyDown(KeyCode.R))
         {
             stageProgressManager.ResetSaveData();
-            Debug.Log("�Z�[�u�f�[�^�����������܂���");
+            Debug.Log("セーブデータを初期化しました");
         }
     }
 #endif
 
-    // twitter�A�C�R���̃��Z�b�g�{�^������Ă΂��
+    // twitterアイコンのリセットボタンから呼ばれる
     private void ResetSaveData()
     {
         stageProgressManager.ResetSaveData();

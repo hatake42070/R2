@@ -46,7 +46,7 @@ namespace Korori.Title
         /// </summary>
         private void HandleGameStart()
         {
-            _sequenceManager.ChangeScene("StageSelectScene");
+            _sequenceManager.GoToStageSelection();
         }
 
         /// <summary>

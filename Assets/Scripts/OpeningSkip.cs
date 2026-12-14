@@ -1,9 +1,8 @@
-using System;
-using UnityEngine;
+Ôªøusing UnityEngine;
 using UnityEngine.UI;
 using VContainer;
 
-// ÉXÉLÉbÉvÇ≈Ç´Ç»Ç¢
+// „Çπ„Ç≠„ÉÉ„Éó„Åß„Åç„Å™„ÅÑ
 public class OpeningSkip : MonoBehaviour
 {
     private Button _skipButton;
@@ -27,13 +26,13 @@ public class OpeningSkip : MonoBehaviour
 
     private void Update()
     {
-        if(Input.GetMouseButtonDown(0)) // ç∂ÉNÉäÉbÉNÇä¥ím -> âÊñ É^ÉbÉvÇ…ïœÇ¶ÇÈ
+        if (Input.GetMouseButtonDown(0)) // Â∑¶„ÇØ„É™„ÉÉ„ÇØ„ÇíÊÑüÁü• -> ÁîªÈù¢„Çø„ÉÉ„Éó„Å´Â§â„Åà„Çã
         {
             Vector2 worldPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
             RaycastHit2D hit = Physics2D.Raycast(worldPoint, Input.mousePosition);
 
-            if(hit.collider != null)
+            if (hit.collider != null)
             {
                 onSkipButtonCkicked();
             }
@@ -47,9 +46,9 @@ public class OpeningSkip : MonoBehaviour
 
         if (timeSinceLastClick <= _doubleClickInterval)
         {
-            // É_ÉuÉãÉNÉäÉbÉNéûÇÃèàóù
+            // „ÉÄ„Éñ„É´„ÇØ„É™„ÉÉ„ÇØÊôÇ„ÅÆÂá¶ÁêÜ
             OnDoubleClick();
-            _lastClickTime = -1f; // ÉäÉZÉbÉg
+            _lastClickTime = -1f; // „É™„Çª„ÉÉ„Éà
         }
         else
         {
@@ -59,6 +58,6 @@ public class OpeningSkip : MonoBehaviour
 
     private void OnDoubleClick()
     {
-        _sequenceManager.ChangeScene("StageScene");
+        _sequenceManager.CompleteOpening();
     }
 }

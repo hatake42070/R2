@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using VContainer;
 
 public class MagnetController : MonoBehaviour
@@ -11,6 +11,10 @@ public class MagnetController : MonoBehaviour
     [SerializeField] Animator animator;
     [SerializeField] private MagnetWaveAnimation waveAnim;
     [SerializeField] private MagnetArea magnetArea;
+    [Tooltip("ãƒã‚°ãƒãƒƒãƒˆONæ™‚ã®SE")]
+    [SerializeField] private AudioClip _magnetOnSe;
+    [Tooltip("ãƒã‚°ãƒãƒƒãƒˆOFFæ™‚ã®SE")]
+    [SerializeField] private AudioClip _magnetOffSe;
 
     [SerializeField] private float attractionForce = 10f;
 
@@ -50,7 +54,7 @@ public class MagnetController : MonoBehaviour
                     animator.SetBool("gim_down_flag", true);
                 }
                 waveAnim.gameObject.SetActive(true);
-                _audioManager.PlaySE("magnet_on_1");
+                _audioManager.PlaySE(_magnetOnSe);
             }
         }
 
@@ -63,16 +67,16 @@ public class MagnetController : MonoBehaviour
                 animator.SetBool("gim_up_flag", true);
             }
             waveAnim.gameObject.SetActive(false);
-            _audioManager.PlaySE("magnet_off_1");
+            _audioManager.PlaySE(_magnetOffSe);
 
             Debug.Log("Magnet Released!");
         }
     }
 
-    // ˆø‚«‚æ‚¹ƒAƒjƒ[ƒVƒ‡ƒ“
+    // å¼•ãã‚ˆã›ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
     private void AttractAnimation()
     {
-        // ˆø‚«Šñ‚¹ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÄ¶
+        // å¼•ãå¯„ã›ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å†ç”Ÿ
         waveAnim.gameObject.SetActive(true);
     }
 
