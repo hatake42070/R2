@@ -362,6 +362,8 @@ MonoBehaviour:
   animator: {fileID: 0}
   waveAnim: {fileID: 2691701501528525600}
   magnetArea: {fileID: 1709690186660379881}
+  _magnetOn: {fileID: 8300000, guid: 05758bd6512873349a73de523ea8fca4, type: 3}
+  _magnetOff: {fileID: 8300000, guid: a78ec4846141de94d96b47a9a9cd3c8a, type: 3}
   attractionForce: 150
 --- !u!114 &8886988898046366277
 MonoBehaviour:
@@ -375,11 +377,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7b0d31e5cd418f4db79da73dd39291d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
-  tutorialMode: 0
-  hukidasi: {fileID: 0}
-  highrightRenderer: {fileID: 2346586555880811754}
-  contactTrigger: {fileID: 0}
+  _animator: {fileID: 0}
+  _tutorialMode: 0
+  _hukidasi: {fileID: 0}
+  _highrightRenderer: {fileID: 0}
+  _contactTrigger: {fileID: 0}
 --- !u!95 &1066464540207746149
 Animator:
   serializedVersion: 7

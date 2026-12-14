@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using VContainer;
 
@@ -16,13 +16,13 @@ public class CircularSaw : MonoBehaviour, IStageResultNotice
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
             var direction = (collision.transform.position - transform.position).normalized;
-            if(isSePlayed == false)
+            if (isSePlayed == false)
             {
                 isSePlayed = true;
-                _audioManager.PlaySE("marunoko");
+                //_audioManager.PlaySE("marunoko");
             }
             StageFinished?.Invoke(StageResult.GameOver, direction);
         }

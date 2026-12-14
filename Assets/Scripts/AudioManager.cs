@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using VContainer;
@@ -48,25 +48,19 @@ public class AudioManager : MonoBehaviour
         {
             seDictionary.Add(se.name, se);
         }
-        PlayBGM("bgm_stage");
+        PlayBGM(bgmList[0]);
     }
 
-    public void PlayBGM(string bgmName)
+    public void PlayBGM(AudioClip bgm)
     {
-        if (bgmDictionary.TryGetValue(bgmName, out AudioClip bgm))
-        {
-            bgmSource.clip = bgm;
-            bgmSource.loop = true;
-            bgmSource.Play();
-        }
+        bgmSource.clip = bgm;
+        bgmSource.loop = true;
+        bgmSource.Play();
     }
 
-    public void PlaySE(string seName)
+    public void PlaySE(AudioClip se)
     {
-        if (seDictionary.TryGetValue(seName, out AudioClip se))
-        {
-            seSource.PlayOneShot(se);
-        }
+        seSource.PlayOneShot(se);
     }
 
     public void PlaySELoop(string seName)

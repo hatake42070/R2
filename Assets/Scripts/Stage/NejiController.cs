@@ -1,6 +1,6 @@
-using System;
-using UnityEngine;
+ï»¿using System;
 using System.Threading.Tasks;
+using UnityEngine;
 using VContainer;
 
 public class NejiController : MonoBehaviour
@@ -18,11 +18,11 @@ public class NejiController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
             TriggerNeji?.Invoke();
             boltAnimator.SetBool("destroy", true);
-            audioManager.PlaySE("neji");
+            //audioManager.PlaySE("neji");
         }
     }
     private void Awake()
@@ -35,12 +35,12 @@ public class NejiController : MonoBehaviour
         float rand = UnityEngine.Random.Range(0f, 2.0f);
         await Task.Delay(TimeSpan.FromSeconds(rand));
 
-        if (boltAnimator == null) return;   // ‚Ë‚¶ƒAƒjƒ[ƒVƒ‡ƒ“ŠJn‘Ò‹@’†‚ÉƒXƒe[ƒW‚ğ—£‚ê‚½‚Æ‚«‘Îô
+        if (boltAnimator == null) return;   // ã­ã˜ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é–‹å§‹å¾…æ©Ÿä¸­ã«ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’é›¢ã‚ŒãŸã¨ãå¯¾ç­–
         boltAnimator.SetBool("switch", true);
     }
 
     public void DestroyNeji()
     {
-        Destroy(gameObject); // ©g‚ğ”j‰ó
+        Destroy(gameObject); // è‡ªèº«ã‚’ç ´å£Š
     }
 }

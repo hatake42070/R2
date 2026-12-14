@@ -1,7 +1,6 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 using VContainer;
-using static UnityEngine.GraphicsBuffer;
 
 public class PlayerController : MonoBehaviour
 {
@@ -30,7 +29,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if(transform.position.y < _playerDeathHeight && !_hasReportedFall)
+        if (transform.position.y < _playerDeathHeight && !_hasReportedFall)
         {
             _hasReportedFall = true;
             PlayerDeath?.Invoke(StageResult.GameOver, Vector2.zero);
@@ -68,11 +67,11 @@ public class PlayerController : MonoBehaviour
 
     public void GoalAnimation(Transform girlTransform)
     {
-        // girlfriend‚ÌêŠ‚Å¶‰E”½“]‚·‚é
+        // girlfriendã®å ´æ‰€ã§å·¦å³åè»¢ã™ã‚‹
         FaceDirection(girlTransform);
 
         if (playerAnimator == null) return;
-        // ‘Ì‚ÌŒü‚«‚ð³‚µ‚Ä•¨—‚ðOFF‚É‚·‚é
+        // ä½“ã®å‘ãã‚’æ­£ã—ã¦ç‰©ç†ã‚’OFFã«ã™ã‚‹
         playerRb.simulated = false;
         playerTransform.rotation = Quaternion.identity;
 
@@ -81,7 +80,7 @@ public class PlayerController : MonoBehaviour
 
     public void DeathAnimation(Vector2 direction)
     {
-        // ˆÚ“®‚Æ‰ñ“]‚Ì¨‚¢‚ðƒŠƒZƒbƒg
+        // ç§»å‹•ã¨å›žè»¢ã®å‹¢ã„ã‚’ãƒªã‚»ãƒƒãƒˆ
         playerRb.linearVelocity = Vector2.zero;
         playerRb.angularVelocity = 0f;
 
@@ -93,7 +92,7 @@ public class PlayerController : MonoBehaviour
 
     private void FaceDirection(Transform girlTransform)
     {
-        // ”Þ—‚ÌêŠ‚É‚æ‚Á‚ÄƒS[ƒ‹Žž‚ÌŠç‚ÌŒü‚«‚ð•Ï‚¦‚é
+        // å½¼å¥³ã®å ´æ‰€ã«ã‚ˆã£ã¦ã‚´ãƒ¼ãƒ«æ™‚ã®é¡”ã®å‘ãã‚’å¤‰ãˆã‚‹
         float differenceX = girlTransform.position.x - transform.position.x;
         if (differenceX <= 0)
         {
@@ -107,13 +106,13 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ƒvƒŒƒCƒ„[ƒfƒXŽž‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ƒCƒxƒ“ƒg‚©‚çŒÄ‚Ô
+    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ‡ã‚¹æ™‚ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆã‹ã‚‰å‘¼ã¶
     public void PlayerDeathSE()
     {
-        // ƒAƒjƒ[ƒVƒ‡ƒ“‚ªƒ‹[ƒv‚·‚é‚Ì‚ÅÅ‰‚Ìˆê‰ñ‚Ì‚ÝSEÄ¶
+        // ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒãƒ«ãƒ¼ãƒ—ã™ã‚‹ã®ã§æœ€åˆã®ä¸€å›žã®ã¿SEå†ç”Ÿ
         if (isSePlyed) return;
         isSePlyed = true;
-        _audioManager.PlaySE("goal_sad");
+        //_audioManager.PlaySE("goal_sad");
     }
 
     // ---

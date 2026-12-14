@@ -199,11 +199,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7b0d31e5cd418f4db79da73dd39291d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 1649631811973143286}
-  tutorialMode: 1
-  hukidasi: {fileID: 0}
-  highrightRenderer: {fileID: 0}
-  contactTrigger: {fileID: 0}
+  _animator: {fileID: 0}
+  _tutorialMode: 0
+  _hukidasi: {fileID: 0}
+  _highrightRenderer: {fileID: 0}
+  _contactTrigger: {fileID: 0}
 --- !u!114 &4853681027438470383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,4 +217,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1649631811973143286}
+  _springSe: {fileID: 8300000, guid: 97f888d444957844490bc8f8c4fb25a6, type: 3}
   launchPower: 13
